@@ -1,0 +1,10 @@
+defect,n_injected,tests,n_rows_flagged_by_test,n_injected_rows_caught,row_recall,detected
+bad_encounter_class,60,accepted_values__staging_encounters__encounter_class,60,60,1.0,True
+conflicting_duplicate_patient,15,conflicting_duplicate__raw_patients__patient_id,15,15,1.0,True
+duplicate_patient,25,unique__raw_patients__patient_id,40,25,1.0,True
+negative_cost,30,negative_cost__staging_encounters__base_cost,30,30,1.0,True
+null_gender,40,not_null__staging_patients__gender,40,40,1.0,True
+orphan_encounter,35,relationships__staging_encounters__patient_id,35,35,1.0,True
+out_of_range_observation,70,observation_out_of_range__staging_observations__value_as_number,78,70,1.0,True
+stop_before_start,45,stop_before_start__staging_encounters__end_ts,45,45,1.0,True
+weight_in_pounds,50,observation_out_of_range__staging_observations__value_as_number,78,0,0.0,False

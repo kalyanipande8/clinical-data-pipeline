@@ -1,0 +1,9 @@
+condition_code,condition_name,n_patients,prevalence
+38341003,Hypertension,1163,0.29075
+44054006,Type 2 diabetes mellitus,414,0.1035
+195967001,Asthma,292,0.073
+13645005,COPD,262,0.0655
+40055000,Chronic sinusitis,218,0.0545
+84114007,Heart failure,161,0.04025
+73211009,Diabetes mellitus,119,0.02975
+230690007,Stroke,69,0.01725

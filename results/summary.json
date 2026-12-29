@@ -1,0 +1,120 @@
+{
+  "dag_nodes": 12,
+  "execution_order": [
+    "stg_conditions",
+    "stg_encounters",
+    "stg_medications",
+    "stg_observations",
+    "stg_patients",
+    "person",
+    "condition_occurrence",
+    "drug_exposure",
+    "measurement",
+    "visit_occurrence",
+    "patient_summary",
+    "condition_prevalence"
+  ],
+  "quality": {
+    "n_tests": 22,
+    "n_passed": 14,
+    "n_failed_error": 8,
+    "n_failed_warn": 0,
+    "total_failing_rows": 343,
+    "build_should_fail": true
+  },
+  "mart_row_counts": {
+    "marts.person": 4000,
+    "marts.visit_occurrence": 18229,
+    "marts.condition_occurrence": 2698,
+    "marts.drug_exposure": 2349,
+    "marts.measurement": 36162,
+    "marts.patient_summary": 4000,
+    "marts.condition_prevalence": 8
+  },
+  "idempotent": true,
+  "nodes_cached_on_rerun": 11,
+  "defect_detection": [
+    {
+      "defect": "bad_encounter_class",
+      "n_injected": 60,
+      "tests": "accepted_values__staging_encounters__encounter_class",
+      "n_rows_flagged_by_test": 60,
+      "n_injected_rows_caught": 60,
+      "row_recall": 1.0,
+      "detected": true
+    },
+    {
+      "defect": "conflicting_duplicate_patient",
+      "n_injected": 15,
+      "tests": "conflicting_duplicate__raw_patients__patient_id",
+      "n_rows_flagged_by_test": 15,
+      "n_injected_rows_caught": 15,
+      "row_recall": 1.0,
+      "detected": true
+    },
+    {
+      "defect": "duplicate_patient",
+      "n_injected": 25,
+      "tests": "unique__raw_patients__patient_id",
+      "n_rows_flagged_by_test": 40,
+      "n_injected_rows_caught": 25,
+      "row_recall": 1.0,
+      "detected": true
+    },
+    {
+      "defect": "negative_cost",
+      "n_injected": 30,
+      "tests": "negative_cost__staging_encounters__base_cost",
+      "n_rows_flagged_by_test": 30,
+      "n_injected_rows_caught": 30,
+      "row_recall": 1.0,
+      "detected": true
+    },
+    {
+      "defect": "null_gender",
+      "n_injected": 40,
+      "tests": "not_null__staging_patients__gender",
+      "n_rows_flagged_by_test": 40,
+      "n_injected_rows_caught": 40,
+      "row_recall": 1.0,
+      "detected": true
+    },
+    {
+      "defect": "orphan_encounter",
+      "n_injected": 35,
+      "tests": "relationships__staging_encounters__patient_id",
+      "n_rows_flagged_by_test": 35,
+      "n_injected_rows_caught": 35,
+      "row_recall": 1.0,
+      "detected": true
+    },
+    {
+      "defect": "out_of_range_observation",
+      "n_injected": 70,
+      "tests": "observation_out_of_range__staging_observations__value_as_number",
+      "n_rows_flagged_by_test": 78,
+      "n_injected_rows_caught": 70,
+      "row_recall": 1.0,
+      "detected": true
+    },
+    {
+      "defect": "stop_before_start",
+      "n_injected": 45,
+      "tests": "stop_before_start__staging_encounters__end_ts",
+      "n_rows_flagged_by_test": 45,
+      "n_injected_rows_caught": 45,
+      "row_recall": 1.0,
+      "detected": true
+    },
+    {
+      "defect": "weight_in_pounds",
+      "n_injected": 50,
+      "tests": "observation_out_of_range__staging_observations__value_as_number",
+      "n_rows_flagged_by_test": 78,
+      "n_injected_rows_caught": 0,
+      "row_recall": 0.0,
+      "detected": false
+    }
+  ],
+  "defect_class_recall": 0.8888888888888888
+}

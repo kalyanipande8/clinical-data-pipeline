@@ -1,0 +1,13 @@
+node,state,rows,seconds,error
+stg_conditions,SUCCESS,2698,0.016,
+stg_encounters,SUCCESS,18264,0.032,
+stg_medications,SUCCESS,2349,0.015,
+stg_observations,SUCCESS,36162,0.057,
+stg_patients,SUCCESS,4000,0.018,
+person,SUCCESS,4000,0.004,
+condition_occurrence,SUCCESS,2698,0.002,
+drug_exposure,SUCCESS,2349,0.002,
+measurement,SUCCESS,36162,0.018,
+visit_occurrence,SUCCESS,18229,0.011,
+patient_summary,SUCCESS,4000,0.01,
+condition_prevalence,SUCCESS,8,0.002,

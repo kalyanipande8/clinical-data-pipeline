@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+.ipynb_checkpoints/
+
+# Warehouse artefacts: DuckDB file, landed raw CSVs, run state.
+# Regenerate with: python scripts/run_pipeline.py
+warehouse/
+*.duckdb
+*.duckdb.wal
+dag_state.json
+watermarks.json

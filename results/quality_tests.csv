@@ -1,0 +1,23 @@
+test,type,table,column,passed,n_failing,severity,description
+unique__raw_patients__patient_id,unique,raw.patients,patient_id,False,40,error,"duplicate patient rows in the landing zone, before DISTINCT hides them"
+conflicting_duplicate__raw_patients__patient_id,conflicting_duplicate,raw.patients,patient_id,False,15,error,same patient_id with differing attributes; SELECT DISTINCT cannot repair this
+not_null__staging_patients__patient_id,not_null,staging.patients,patient_id,True,0,error,
+not_null__staging_patients__gender,not_null,staging.patients,gender,False,40,error,gender is required for stratified reporting
+unique__staging_patients__patient_id,unique,staging.patients,patient_id,True,0,error,one row per patient; duplicates double-count every aggregate
+accepted_values__staging_patients__gender,accepted_values,staging.patients,gender,True,0,error,
+accepted_values__staging_patients__marital_status,accepted_values,staging.patients,marital_status,True,0,warn,
+death_before_birth__staging_patients,death_before_birth,staging.patients,,True,0,error,"a death date preceding birth is unrecoverable, not fixable"
+not_null__staging_encounters__encounter_id,not_null,staging.encounters,encounter_id,True,0,error,
+unique__staging_encounters__encounter_id,unique,staging.encounters,encounter_id,True,0,error,
+accepted_values__staging_encounters__encounter_class,accepted_values,staging.encounters,encounter_class,False,60,error,
+relationships__staging_encounters__patient_id,relationships,staging.encounters,patient_id,False,35,error,every encounter must belong to a known patient
+negative_cost__staging_encounters__base_cost,negative_cost,staging.encounters,base_cost,False,30,error,cost cannot be negative
+stop_before_start__staging_encounters__end_ts,stop_before_start,staging.encounters,end_ts,False,45,error,an encounter cannot end before it starts
+implausible_length_of_stay__staging_encounters__length_of_stay_days,implausible_length_of_stay,staging.encounters,length_of_stay_days,True,0,warn,
+not_null__staging_conditions__condition_code,not_null,staging.conditions,condition_code,True,0,error,
+relationships__staging_conditions__patient_id,relationships,staging.conditions,patient_id,True,0,error,
+relationships__staging_medications__patient_id,relationships,staging.medications,patient_id,True,0,error,
+not_null__staging_observations__value_as_number,not_null,staging.observations,value_as_number,True,0,error,
+relationships__staging_observations__patient_id,relationships,staging.observations,patient_id,True,0,error,
+observation_out_of_range__staging_observations__value_as_number,observation_out_of_range,staging.observations,value_as_number,False,78,error,"physiologically impossible values, usually a unit or decimal error"
+freshness__staging_observations__observed_on,freshness,staging.observations,observed_on,True,0,warn,newest row within 400 days of 2021-12-31

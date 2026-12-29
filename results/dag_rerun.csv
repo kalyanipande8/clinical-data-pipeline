@@ -1,0 +1,13 @@
+node,state,rows,seconds,error
+stg_conditions,CACHED,2698,0.0,
+stg_encounters,CACHED,18264,0.0,
+stg_medications,CACHED,2349,0.0,
+stg_observations,SUCCESS,36162,0.03,
+stg_patients,CACHED,4000,0.0,
+person,CACHED,4000,0.0,
+condition_occurrence,CACHED,2698,0.0,
+drug_exposure,CACHED,2349,0.0,
+measurement,CACHED,36162,0.0,
+visit_occurrence,CACHED,18229,0.0,
+patient_summary,CACHED,4000,0.0,
+condition_prevalence,CACHED,8,0.0,
